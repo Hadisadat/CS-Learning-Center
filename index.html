@@ -1,144 +1,232 @@
 <!DOCTYPE html>
-<html lang="ps">
+<html lang="ps" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CS Learning Center</title>
+<title>Computer Science Academy</title>
+
 <style>
 body {
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#eef2ff;
-  color:#172554;
+  font-family: Arial, sans-serif;
+  background: #eef2f7;
+  margin: 0;
+  color: #222;
 }
 header {
-  background:linear-gradient(135deg,#2563eb,#7c3aed);
-  color:white;
-  text-align:center;
-  padding:30px 15px;
+  background: #123c69;
+  color: white;
+  text-align: center;
+  padding: 25px;
 }
 nav {
-  background:#172554;
-  padding:15px;
-  text-align:center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 15px;
+  justify-content: center;
 }
-nav a {
-  color:white;
-  text-decoration:none;
-  display:inline-block;
-  margin:8px;
+button {
+  background: #1565c0;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 16px;
+  cursor: pointer;
 }
 main {
-  max-width:900px;
-  margin:auto;
-  padding:15px;
+  padding: 15px;
 }
 section {
-  background:white;
-  padding:20px;
-  margin:20px 0;
-  border-radius:15px;
-  box-shadow:0 3px 10px #0002;
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
 }
-h2 {color:#2563eb}
-h3 {color:#7c3aed}
-p {line-height:1.9}
+h2 {
+  color: #123c69;
+}
+details {
+  background: #f1f5f9;
+  margin: 10px 0;
+  padding: 12px;
+  border-radius: 8px;
+}
+summary {
+  cursor: pointer;
+  font-weight: bold;
+}
 footer {
-  background:#172554;
-  color:white;
-  padding:20px;
-  text-align:center;
+  background: #123c69;
+  color: white;
+  text-align: center;
+  padding: 15px;
 }
 </style>
 </head>
+
 <body>
 
 <header>
-<h1>💻 CS Learning Center</h1>
-<p>د کمپیوټر ساینس د زده کړې مرکز</p>
+<h1>Computer Science Academy</h1>
+<h2 style="color:white">د کمپیوټر ساینس تعلیمي مرکز</h2>
+<p>۷ برخې — ۷۰ درسونه</p>
 </header>
 
-<nav>
-<a href="#home">🏠 Home</a>
-<a href="#network">Networking</a>
-<a href="#programming">Programming</a>
-</nav>
+<nav id="menu"></nav>
 
-<main>
-<div id="home">
-<h2>ښه راغلاست!</h2>
-<p>دلته د کمپیوټر ساینس وړیا درسونه زده کړئ.</p>
-</div>
+<main id="lessons"></main>
 
-<section id="network" dir="rtl">
-<h2>🌐 د نیتورک لس درسونه</h2>
+<footer>
+Computer Science Academy
+</footer>
 
-<h3>۱. Networking</h3>
-<p>د کمپیوټرونو او نورو وسایلو نښلول دي، ترڅو معلومات سره شریک کړي.</p>
+<script>
+const courses = [
+{
+name: "Computer Basics",
+lessons: [
+["کمپیوټر څه شی دی؟", "کمپیوټر یوه الکترونیکي وسیله ده چې معلومات پروسس کوي."],
+["Hardware", "د کمپیوټر هغه برخې چې په لاس لمس کېدای شي."],
+["Software", "هغه پروګرامونه چې په کمپیوټر کې کار کوي."],
+["CPU", "د کمپیوټر مرکزي پروسس کوونکی دی."],
+["RAM", "د کار پر مهال معلومات په موقتي ډول ساتي."],
+["Storage", "د فایلونو او معلوماتو د ساتلو برخه ده."],
+["Input Devices", "لکه کیبورډ او ماوس چې معلومات داخلوي."],
+["Output Devices", "لکه سکرین او پرنټر چې پایلې ښکاره کوي."],
+["Files and Folders", "فایل معلومات ساتي او فولډر فایلونه منظموي."],
+["Internet", "د نړۍ د کمپیوټري شبکو نړیواله شبکه ده."]
+]
+},
+{
+name: "Networking",
+lessons: [
+["Network", "د وسیلو ترمنځ اړیکې ته شبکه وایي."],
+["LAN", "هغه شبکه چې په یوه محدوده ساحه کې وي."],
+["WAN", "هغه شبکه چې پراخه جغرافیایي ساحه پوښي."],
+["Router", "د بېلابېلو شبکو ترمنځ معلومات لېږدوي."],
+["Switch", "په محلي شبکه کې وسیلې سره نښلوي."],
+["IP Address", "په شبکه کې د وسیلې د پېژندلو منطقي پته ده."],
+["MAC Address", "د شبکې د انترفېس پېژندونکی ادرس دی."],
+["DNS", "د ډومېن نومونه په IP ادرسونو بدلوي."],
+["DHCP", "وسایلو ته په اتومات ډول IP ادرس ورکوي."],
+["OSI Model", "د شبکې اړیکې په اوو پوړونو تشریح کوي."]
+]
+},
+{
+name: "Programming",
+lessons: [
+["Programming", "کمپیوټر ته د کار کولو لارښوونې لیکل دي."],
+["Programming Languages", "لکه Python، C++ او Java."],
+["Variables", "د معلوماتو د ساتلو لپاره نومول شوي ځایونه دي."],
+["Data Types", "لکه integer، string او boolean."],
+["Operators", "د محاسبې او پرتله کولو نښې دي."],
+["If Statement", "د شرط پر اساس پرېکړه کوي."],
+["Loops", "د یوه کار د تکرار لپاره کارېږي."],
+["Functions", "د ځانګړي کار لپاره د کوډ بیا کارېدونکې برخه ده."],
+["Arrays", "د څو ارزښتونو د منظم ساتلو جوړښت دی."],
+["Debugging", "په پروګرام کې د تېروتنو موندل او سمول دي."]
+]
+},
+{
+name: "Web Development",
+lessons: [
+["Website", "د ویب پاڼو یوه مجموعه ده."],
+["HTML", "د ویب پاڼې جوړښت جوړوي."],
+["HTML Tags", "د سرلیکونو، متنونو او نورو عناصرو لپاره کارېږي."],
+["CSS", "د ویب پاڼې رنګ او ډیزاین تنظیموي."],
+["JavaScript", "ویب پاڼې ته تعامل او فعالیت ورکوي."],
+["Frontend", "د ویب پاڼې هغه برخه ده چې کاروونکی یې ویني."],
+["Backend", "د ویب پاڼې شاته د معلوماتو او منطق برخه ده."],
+["Domain", "د ویب‌سایټ نوم یا پته ده."],
+["Hosting", "د ویب‌سایټ د فایلونو د ساتلو خدمت دی."],
+["GitHub Pages", "د سټاټیک ویب‌سایټ د خپرولو خدمت دی."]
+]
+},
+{
+name: "Database",
+lessons: [
+["Database", "د منظمو معلوماتو مجموعه ده."],
+["DBMS", "د ډیټابېس د مدیریت سافټویر دی."],
+["Table", "معلومات په قطارونو او ستونونو کې ساتي."],
+["Row", "په جدول کې یو ریکارډ دی."],
+["Column", "په جدول کې د معلوماتو یو ځانګړی ډول دی."],
+["Primary Key", "هر ریکارډ په ځانګړي ډول پېژني."],
+["SQL", "د ډیټابېس د معلوماتو د مدیریت ژبه ده."],
+["SELECT", "له جدول څخه معلومات رااخلي."],
+["INSERT", "جدول ته نوي معلومات داخلوي."],
+["UPDATE", "موجود معلومات بدلوي."]
+]
+},
+{
+name: "Microsoft Office",
+lessons: [
+["MS Office", "د دفتر د کارونو لپاره د پروګرامونو مجموعه ده."],
+["MS Word", "د اسنادو او متنونو د لیکلو لپاره دی."],
+["Word Formatting", "د متن اندازه، رنګ او بڼه بدلوي."],
+["MS Excel", "د حسابونو او جدولونو لپاره کارېږي."],
+["Excel Cells", "هغه ځایونه دي چې معلومات پکې لیکل کېږي."],
+["Excel SUM", "د عددونو د جمع کولو فورمول دی."],
+["Excel AVERAGE", "د عددونو اوسط پیدا کوي."],
+["PowerPoint", "د پریزنټېشنونو د جوړولو لپاره دی."],
+["Slides", "د PowerPoint د پریزنټېشن پاڼې دي."],
+["PDF", "د اسنادو د شریکولو یو مشهور فارمیټ دی."]
+]
+},
+{
+name: "Operating Systems",
+lessons: [
+["Operating System", "د کمپیوټر د سرچینو د مدیریت سافټویر دی."],
+["Windows", "د مایکروسافټ یو عملیاتي سیسټم دی."],
+["Windows 10", "د وینډوز یوه نسخه ده."],
+["Windows 11", "د وینډوز یوه بله نسخه ده."],
+["Linux", "د لینکس کرنل پر بنسټ عملیاتي سیسټمونه شته."],
+["Ubuntu", "د لینکس یو مشهور وېش دی."],
+["Android", "د موبایلونو لپاره عملیاتي سیسټم دی."],
+["File System", "په ذخیره کې د فایلونو د تنظیم طریقه ده."],
+["Task Manager", "روان پروګرامونه او د سرچینو کارول ښيي."],
+["Device Manager", "د وینډوز د وسیلو د مدیریت برخه ده."]
+]
+}
+];
 
-<h3>۲. LAN</h3>
-<p>محلي شبکه ده چې په کور، ښوونځي او دفتر کې کارول کېږي.</p>
+const menu = document.getElementById("menu");
+const main = document.getElementById("lessons");
 
-<h3>۳. WAN</h3>
-<p>لویه شبکه ده چې لرې سیمې او شبکې سره نښلوي.</p>
+function showCourse(index) {
+  main.innerHTML = "";
 
-<h3>۴. Router</h3>
-<p>هغه وسیله ده چې بېلابېلې شبکې سره نښلوي.</p>
+  const section = document.createElement("section");
 
-<h3>۵. Switch</h3>
-<p>د یوې محلي شبکې وسایل سره نښلوي.</p>
+  const heading = document.createElement("h2");
+  heading.textContent = courses[index].name;
+  section.appendChild(heading);
 
-<h3>۶. IP Address</h3>
-<p>په شبکه کې د وسیلې د پېژندلو ادرس دی.</p>
+  courses[index].lessons.forEach((lesson, i) => {
+    const item = document.createElement("details");
 
-<h3>۷. MAC Address</h3>
-<p>د شبکې د انترفېس د پېژندلو ادرس دی.</p>
+    const title = document.createElement("summary");
+    title.textContent = "درس " + (i + 1) + ": " + lesson[0];
 
-<h3>۸. Server</h3>
-<p>کمپیوټر یا پروګرام دی چې نورو وسایلو ته خدمتونه وړاندې کوي.</p>
+    const content = document.createElement("p");
+    content.textContent = lesson[1];
 
-<h3>۹. DNS</h3>
-<p>د ویب‌سایټ نوم په IP ادرس بدلوي.</p>
+    item.appendChild(title);
+    item.appendChild(content);
+    section.appendChild(item);
+  });
 
-<h3>۱۰. DHCP</h3>
-<p>وسایلو ته په اتومات ډول IP ادرس ورکوي.</p>
-</section>
+  main.appendChild(section);
+}
 
-<section id="programming" dir="rtl">
-<h2>💻 د پروګرامنګ لس درسونه</h2>
+courses.forEach((course, index) => {
+  const button = document.createElement("button");
+  button.textContent = course.name;
+  button.onclick = () => showCourse(index);
+  menu.appendChild(button);
+});
 
-<h3>۱. Programming</h3>
-<p>کمپیوټر ته د کار کولو لپاره لارښوونې لیکل دي.</p>
+showCourse(0);
+</script>
 
-<h3>۲. Algorithm</h3>
-<p>د یوې ستونزې د حل لپاره منظم ګامونه دي.</p>
-
-<h3>۳. Variable</h3>
-<p>د معلوماتو ساتلو لپاره نوم لرونکی ځای دی.</p>
-
-<h3>۴. Data Types</h3>
-<p>د معلوماتو ډولونه دي، لکه عدد، متن او Boolean.</p>
-
-<h3>۵. Input</h3>
-<p>پروګرام ته د معلوماتو داخلول دي.</p>
-
-<h3>۶. Output</h3>
-<p>د پروګرام د نتیجې ښودل دي.</p>
-
-<h3>۷. If Else</h3>
-<p>د شرط له مخې پرېکړه کوي.</p>
-
-<h3>۸. Loop</h3>
-<p>یو کار څو ځله تکراروي.</p>
-
-<h3>۹. Function</h3>
-<p>د ځانګړي کار لپاره د کوډ یوه برخه ده.</p>
-
-<h3>۱۰. Array</h3>
-<p>د څو معلوماتو د یوځای ساتلو جوړښت دی.</p>
-</section>
-</main>
-
-<footer>CS Learning Center © 2026</footer>
 </body>
 </html>
