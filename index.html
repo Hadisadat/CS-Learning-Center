@@ -1,66 +1,144 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ps">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CS Learning Center</title>
 <style>
 body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #eef2ff;
-  text-align: center;
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#eef2ff;
+  color:#172554;
 }
 header {
-  background: linear-gradient(135deg, #2563eb, #7c3aed);
-  color: white;
-  padding: 40px 15px;
+  background:linear-gradient(135deg,#2563eb,#7c3aed);
+  color:white;
+  text-align:center;
+  padding:30px 15px;
+}
+nav {
+  background:#172554;
+  padding:15px;
+  text-align:center;
+}
+nav a {
+  color:white;
+  text-decoration:none;
+  display:inline-block;
+  margin:8px;
 }
 main {
-  max-width: 900px;
-  margin: auto;
-  padding: 20px;
+  max-width:900px;
+  margin:auto;
+  padding:15px;
 }
-.courses {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 15px;
+section {
+  background:white;
+  padding:20px;
+  margin:20px 0;
+  border-radius:15px;
+  box-shadow:0 3px 10px #0002;
 }
-article {
-  background: white;
-  border-radius: 15px;
-  padding: 20px;
-  box-shadow: 0 4px 12px #0002;
-}
+h2 {color:#2563eb}
+h3 {color:#7c3aed}
+p {line-height:1.9}
 footer {
-  background: #172554;
-  color: white;
-  padding: 20px;
+  background:#172554;
+  color:white;
+  padding:20px;
+  text-align:center;
 }
 </style>
 </head>
 <body>
+
 <header>
-  <h1>💻 CS Learning Center</h1>
-  <p>Learn Computer Science from Zero</p>
+<h1>💻 CS Learning Center</h1>
+<p>د کمپیوټر ساینس د زده کړې مرکز</p>
 </header>
 
-<main>
-  <h2>Welcome to our Academy</h2>
-  <p>Free Computer Science Lessons</p>
+<nav>
+<a href="#home">🏠 Home</a>
+<a href="#network">Networking</a>
+<a href="#programming">Programming</a>
+</nav>
 
-  <h2>Our Courses</h2>
-  <div class="courses">
-    <article><h3>💻 Programming</h3></article>
-    <article><h3>🌐 Networking</h3></article>
-    <article><h3>🔐 Cybersecurity</h3></article>
-    <article><h3>🖥️ Computer Basics</h3></article>
-    <article><h3>🌍 Web Development</h3></article>
-    <article><h3>🤖 Artificial Intelligence</h3></article>
-    <article><h3>📚 English for IT</h3></article>
-  </div>
+<main>
+<div id="home">
+<h2>ښه راغلاست!</h2>
+<p>دلته د کمپیوټر ساینس وړیا درسونه زده کړئ.</p>
+</div>
+
+<section id="network" dir="rtl">
+<h2>🌐 د نیتورک لس درسونه</h2>
+
+<h3>۱. Networking</h3>
+<p>د کمپیوټرونو او نورو وسایلو نښلول دي، ترڅو معلومات سره شریک کړي.</p>
+
+<h3>۲. LAN</h3>
+<p>محلي شبکه ده چې په کور، ښوونځي او دفتر کې کارول کېږي.</p>
+
+<h3>۳. WAN</h3>
+<p>لویه شبکه ده چې لرې سیمې او شبکې سره نښلوي.</p>
+
+<h3>۴. Router</h3>
+<p>هغه وسیله ده چې بېلابېلې شبکې سره نښلوي.</p>
+
+<h3>۵. Switch</h3>
+<p>د یوې محلي شبکې وسایل سره نښلوي.</p>
+
+<h3>۶. IP Address</h3>
+<p>په شبکه کې د وسیلې د پېژندلو ادرس دی.</p>
+
+<h3>۷. MAC Address</h3>
+<p>د شبکې د انترفېس د پېژندلو ادرس دی.</p>
+
+<h3>۸. Server</h3>
+<p>کمپیوټر یا پروګرام دی چې نورو وسایلو ته خدمتونه وړاندې کوي.</p>
+
+<h3>۹. DNS</h3>
+<p>د ویب‌سایټ نوم په IP ادرس بدلوي.</p>
+
+<h3>۱۰. DHCP</h3>
+<p>وسایلو ته په اتومات ډول IP ادرس ورکوي.</p>
+</section>
+
+<section id="programming" dir="rtl">
+<h2>💻 د پروګرامنګ لس درسونه</h2>
+
+<h3>۱. Programming</h3>
+<p>کمپیوټر ته د کار کولو لپاره لارښوونې لیکل دي.</p>
+
+<h3>۲. Algorithm</h3>
+<p>د یوې ستونزې د حل لپاره منظم ګامونه دي.</p>
+
+<h3>۳. Variable</h3>
+<p>د معلوماتو ساتلو لپاره نوم لرونکی ځای دی.</p>
+
+<h3>۴. Data Types</h3>
+<p>د معلوماتو ډولونه دي، لکه عدد، متن او Boolean.</p>
+
+<h3>۵. Input</h3>
+<p>پروګرام ته د معلوماتو داخلول دي.</p>
+
+<h3>۶. Output</h3>
+<p>د پروګرام د نتیجې ښودل دي.</p>
+
+<h3>۷. If Else</h3>
+<p>د شرط له مخې پرېکړه کوي.</p>
+
+<h3>۸. Loop</h3>
+<p>یو کار څو ځله تکراروي.</p>
+
+<h3>۹. Function</h3>
+<p>د ځانګړي کار لپاره د کوډ یوه برخه ده.</p>
+
+<h3>۱۰. Array</h3>
+<p>د څو معلوماتو د یوځای ساتلو جوړښت دی.</p>
+</section>
 </main>
 
-<footer>CS Learning Center</footer>
+<footer>CS Learning Center © 2026</footer>
 </body>
 </html>
